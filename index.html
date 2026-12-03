@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>idkwhen — Retro '82</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- The whole UI is built by app.js; these scripts are the ported logic,
+       loaded in dependency order (globe before sun, app last). No modules, no
+       bundler: this file opens straight from disk. -->
+  <script src="js/theme.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/sun.js"></script>
+  <script src="js/sky.js"></script>
+  <script src="js/deeptime.js"></script>
+  <script src="js/arc.js"></script>
+  <script src="js/greet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
