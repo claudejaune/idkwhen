@@ -12,6 +12,9 @@ between visits is your list of cities (in `localStorage`).
 idkwhen/
   index.html        the page; loads the scripts below in order
   styles.css        the whole look (Retro '82 palette, synthwave backdrop)
+  manifest.json       PWA manifest (name, theme colour, icons, standalone)
+  sw.js             service worker: precaches the shell for offline use
+  icons/            [generated] PWA icons (192, 512, maskable)
   js/
     theme.js        palette + colour helpers (hand-written)
     data.js         [generated] coastlines, cities, zone coords, fallback zones
@@ -24,7 +27,9 @@ idkwhen/
     greet.js        [generated] time-of-day greetings by language
     app.js          the UI controller (hand-written)
   src/              the upstream QML `.js` modules + JSON that gen.js ports from
-  tools/gen.js      regenerates js/ from src/
+  tools/
+    gen.js          regenerates js/ from src/
+    gen_icons.js    regenerates icons/ (hand-rolled PNG encoder, no deps)
   tests/
     checks.js       logic checks (run with `node tests/checks.js`)
     dom_smoke.js    headless DOM smoke test (`node tests/dom_smoke.js`)
@@ -40,6 +45,23 @@ xdg-open index.html          # or double-click it
 
 There is no server and no install. Everything (coastlines, city table, greetings)
 is inlined in `js/data.js` and `js/greet.js`.
+
+## Install as an app (PWA)
+
+The app is a Progressive Web App, but browsers only let you *install* a PWA from a
+secure origin — `https://` or `http://localhost` — not from `file://`. Opening the
+file straight from disk still works perfectly; it just can't be installed. To get
+the install prompt and full offline support, serve it over http(s), e.g.:
+
+```
+python3 -m http.server 8080        # then open http://localhost:8080
+```
+
+Then use the browser's **Install app** entry (the ⊕ / install icon in the address
+bar, or the browser menu). `sw.js` precaches the whole shell, so once installed it
+launches with no network. The service worker only registers on `http(s)`, so the
+`file://` path is untouched. If you edit any shell file, bump `CACHE_VERSION` in
+`sw.js` so the cache refreshes.
 
 ## What it does
 

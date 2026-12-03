@@ -4,6 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>idkwhen — Retro '82</title>
+  <meta name="theme-color" content="#05182e">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A self-contained Retro '82 world clock with daylight strips, greetings, and a spinnable globe.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,5 +26,16 @@
   <script src="js/arc.js"></script>
   <script src="js/greet.js"></script>
   <script src="js/app.js"></script>
+
+  <!-- PWA: register the service worker only when served over http(s). Opening
+       index.html straight from disk (file://) still works, it just isn't an
+       installable context, so we skip registration there. -->
+  <script>
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () { });
+      });
+    }
+  </script>
 </body>
 </html>

@@ -22,7 +22,7 @@
 
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Consolas,
           "DejaVu Sans Mono", "Liberation Mono", monospace;
-  --radius: 13px;
+  --radius: 0;
   --panel-w: 372px;
   --shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(140, 191, 184, 0.10);
 }
@@ -142,7 +142,7 @@ html, body {
   scrollbar-color: var(--selection) transparent;
 }
 #panelScroll::-webkit-scrollbar { width: 8px; }
-#panelScroll::-webkit-scrollbar-thumb { background: var(--selection); border-radius: 8px; }
+#panelScroll::-webkit-scrollbar-thumb { background: var(--selection); border-radius: 0; }
 
 /* ---- hero -------------------------------------------------------------- */
 #hero { text-align: center; margin-bottom: 12px; }
@@ -171,7 +171,7 @@ html, body {
 #rows { display: flex; flex-direction: column; gap: 6px; }
 .row {
   position: relative;
-  border-radius: 10px;
+  border-radius: 0;
   padding: 12px 12px 14px;
   background: var(--bg-light);
   cursor: grab;
@@ -222,13 +222,13 @@ html, body {
   position: relative;
   height: 3px;
   margin-top: 11px;
-  border-radius: 3px;
+  border-radius: 0;
   background: rgba(246, 220, 172, 0.10);
   cursor: ew-resize;
   touch-action: none;
 }
-.strip .band { position: absolute; top: 0; height: 100%; border-radius: 3px; background: rgba(246, 220, 172, 0.28); }
-.strip .overlap { position: absolute; top: 0; height: 100%; border-radius: 3px; background: var(--accent); opacity: 0.75; }
+.strip .band { position: absolute; top: 0; height: 100%; border-radius: 0; background: rgba(246, 220, 172, 0.28); }
+.strip .overlap { position: absolute; top: 0; height: 100%; border-radius: 0; background: var(--accent); opacity: 0.75; }
 .strip .marker { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 10px; height: 10px; }
 .strip .marker canvas { display: block; }
 .strip .arrow {
@@ -242,7 +242,7 @@ html, body {
 .chip {
   position: absolute; bottom: 14px;
   background: #0b0d11; color: #ede7da;
-  font-size: 10.5px; padding: 3px 7px; border-radius: 5px;
+  font-size: 10.5px; padding: 3px 7px; border-radius: 0;
   white-space: nowrap; pointer-events: none; z-index: 4;
   opacity: 0; transition: opacity 0.12s ease;
 }
@@ -253,14 +253,14 @@ html, body {
 #addBtn {
   width: 100%; padding: 9px; border: 1px dashed rgba(63, 143, 138, 0.4);
   background: rgba(246, 220, 172, 0.04); color: var(--fg-light);
-  border-radius: 10px; font-family: var(--mono); font-size: 12.5px; cursor: pointer;
+  border-radius: 0; font-family: var(--mono); font-size: 12.5px; cursor: pointer;
   transition: background 0.12s ease, color 0.12s ease;
 }
 #addBtn:hover { background: rgba(246, 220, 172, 0.09); color: var(--fg); }
 #searchWrap { display: none; }
 #searchWrap.open { display: block; }
 #searchInput {
-  width: 100%; padding: 9px 11px; border-radius: 10px;
+  width: 100%; padding: 9px 11px; border-radius: 0;
   border: 1px solid rgba(63, 143, 138, 0.4); background: var(--bg-darker);
   color: var(--fg); font-family: var(--mono); font-size: 13px; outline: none;
 }
@@ -268,7 +268,7 @@ html, body {
 #results { margin-top: 6px; display: flex; flex-direction: column; gap: 2px; }
 .result {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 7px 10px; border-radius: 8px; cursor: pointer; font-size: 12.5px;
+  padding: 7px 10px; border-radius: 0; cursor: pointer; font-size: 12.5px;
 }
 .result .rl { color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .result .rz { color: var(--fg-dark); font-size: 11px; margin-left: 8px; white-space: nowrap; }
@@ -293,7 +293,7 @@ html, body {
 #globeFooter .gf-zone { font-size: 11px; color: var(--fg-dark); margin-top: 2px; cursor: pointer; }
 #globeJump { position: relative; margin-top: 8px; }
 #globeJumpInput {
-  width: 100%; padding: 8px 11px; border-radius: 10px;
+  width: 100%; padding: 8px 11px; border-radius: 0;
   border: 1px solid rgba(63, 143, 138, 0.4); background: var(--bg-darker);
   color: var(--fg); font-family: var(--mono); font-size: 12.5px; outline: none;
 }
@@ -301,7 +301,7 @@ html, body {
 #globeJumpResults {
   position: absolute; bottom: 100%; left: 0; right: 0; margin-bottom: 6px;
   background: var(--bg-dark); border: 1px solid rgba(63, 143, 138, 0.3);
-  border-radius: 10px; overflow: hidden; display: none;
+  border-radius: 0; overflow: hidden; display: none;
 }
 #globeJumpResults.open { display: block; }
 
