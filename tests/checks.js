@@ -145,7 +145,7 @@ group("app.js call patterns", () => {
   const probe = { "Asia/Tokyo": { abbr: "JST", offsetMinutes: 540 } };
   const rows = M.rows([{ label: "Tokyo", id: "Asia/Tokyo", work: false }], probe, Date.now(), 330, false);
   ok("row ready", rows[0].ready === true && typeof rows[0].time === "string");
-  ok("row has phase", ["day", "twilight", "night"].indexOf(rows[0].phase) >= 0);
+  ok("row has phase", ["night", "dawn", "day", "dusk"].indexOf(rows[0].phase) >= 0);
   eq("indexOfZoneKey", M.indexOfZoneKey([{ label: "Tokyo", id: "Asia/Tokyo" }], "Tokyo|Asia/Tokyo"), 0);
   ok("resolveHour24 auto", typeof M.resolveHour24("", true) === "boolean");
   ok("formatMinuteOfDay", typeof M.formatMinuteOfDay(600, false) === "string");
