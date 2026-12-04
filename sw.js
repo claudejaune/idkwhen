@@ -1,7 +1,7 @@
 // idkwhen service worker — precaches the whole app shell so an installed PWA
 // runs fully offline. Cache-first with a network fallback; only same-origin GETs
 // are touched. Bump CACHE_VERSION when any shell file changes.
-const CACHE_VERSION = "idkwhen-v1";
+const CACHE_VERSION = "idkwhen-v2";
 const SHELL = [
   "./",
   "./index.html",

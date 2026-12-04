@@ -484,30 +484,49 @@ window.EW = window.EW || {};
 
   // --------------------------------------------------------- drag to reorder
   function wireRowDrag(r) {
-    var startY = 0, armed = false, pressIndex = 0;
+    var startY = 0, startYRaw = 0, armed = false, pressIndex = 0;
     r.addEventListener("pointerdown", function (e) {
       if (e.target.closest(".remove,.briefcase,.time-wrap,.offset-wrap,.strip")) return;
-      startY = listY(e); armed = false; pressIndex = r._index;
+      startY = listY(e); startYRaw = e.clientY; armed = false; pressIndex = r._index;
+      // Touch needs a brief hold to "lift" the row; until then a swipe scrolls
+      // the list. Mouse/trackpad are ready to drag immediately.
+      var touchDrag = (e.pointerType === "touch" || e.pointerType === "pen");
+      var lifted = !touchDrag, scrolled = false, holdTimer = null;
+      if (touchDrag) holdTimer = setTimeout(function () { lifted = true; }, 220);
       r.setPointerCapture(e.pointerId);
+      function touchmove(ev) {
+        var t = ev.touches && ev.touches[0] ? ev.touches[0] : (ev.changedTouches && ev.changedTouches[0]);
+        var y = t ? t.clientY : ev.clientY;
+        if (!lifted) {
+          // Still deciding: a real swipe should scroll, so give up on dragging.
+          if (Math.abs(y - startYRaw) > 6) { if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; } scrolled = true; }
+          return;
+        }
+        ev.preventDefault(); // we're dragging: stop the list from scrolling
+      }
       function move(ev) {
+        if (!lifted) return;
         var dy = listY(ev) - startY;
         if (!armed) { if (Math.abs(dy) < 4) return; armed = true; r.classList.add("dragging"); state.dragIndex = pressIndex; state.dragTarget = pressIndex; state.rowPitch = r.offsetHeight + 6; }
-        if (armed) { state.dragOffset = dy; updateDragTarget(); applyDragTransforms(); }
+        state.dragOffset = dy; updateDragTarget(); applyDragTransforms();
       }
       function up(ev) {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
         r.releasePointerCapture(e.pointerId);
         r.removeEventListener("pointermove", move); r.removeEventListener("pointerup", up); r.removeEventListener("pointercancel", up);
+        r.removeEventListener("touchmove", touchmove);
         if (armed) {
           var to = state.dragTarget;
           if (to !== pressIndex) { state.zones = Model.moveZone(state.zones, pressIndex, to); persistZones(); }
           state.dragIndex = -1; state.dragOffset = 0; state.dragTarget = -1;
           renderRows();
-        } else {
-          // A click without a drag turns the globe to this city.
+        } else if (!scrolled) {
+          // A tap/click without a drag turns the globe to this city.
           focusOn(pressIndex);
         }
       }
       r.addEventListener("pointermove", move); r.addEventListener("pointerup", up); r.addEventListener("pointercancel", up);
+      if (touchDrag) r.addEventListener("touchmove", touchmove, { passive: false });
     });
   }
   function listY(e) { var rect = dom.rows.getBoundingClientRect(); return e.clientY - rect.top; }

@@ -176,6 +176,7 @@ html, body {
   background: var(--bg-light);
   cursor: grab;
   user-select: none;
+  -webkit-touch-callout: none;
   transition: background 0.12s ease;
   will-change: transform;
 }
