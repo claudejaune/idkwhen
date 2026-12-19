@@ -1076,13 +1076,11 @@ window.EW = window.EW || {};
       state.zones = Model.parseZones(stored);
       return;
     }
-    // First run: home plus four cities spread round the dial from it.
+    // First run: a fixed starter list, in this order.
     state.firstRun = true;
-    var home = { label: homeCityName(), id: state.localZone };
-    var offsets = {};
-    offsets[state.localZone] = state.localOffset;
-    Model.SEED_CANDIDATES.forEach(function (c) { offsets[c.id] = zoneOffsetMinutes(c.id, state.nowMs); });
-    state.zones = Model.seedZones(home, offsets, 4);
+    state.zones = Model.parseZones(
+      "Tokyo|Asia/Tokyo,Shanghai|Asia/Shanghai,Paris|Europe/Paris," +
+      "New York|America/New_York,San Francisco|America/Los_Angeles");
     if (!state.zones.length) state.zones = Model.parseZones(Model.DEFAULT_ZONES);
     persistZones();
   }
