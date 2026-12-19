@@ -166,11 +166,10 @@ html, body {
 #hero .here .arc span.u { text-decoration: underline; }
 #hero .here .here-edit {
   position: absolute; right: -2px; top: 50%; transform: translateY(-50%);
-  border: 0; background: none; color: var(--fg-dark); font-size: 11px; cursor: pointer;
-  opacity: 0; transition: opacity 0.12s ease; padding: 2px 3px; line-height: 1;
+  border: 0; background: none; color: var(--accent); font-size: 15px; cursor: pointer;
+  opacity: 0.85; transition: opacity 0.12s ease; padding: 2px 3px; line-height: 1;
 }
-#hero .here:hover .here-edit { opacity: 0.75; }
-#hero .here .here-edit:hover { color: var(--accent); opacity: 1; }
+#hero .here .here-edit:hover { opacity: 1; }
 #hero .overlap-line { margin-top: 4px; font-size: 11.5px; color: var(--accent); min-height: 14px; }
 #hero .overlap-line.none { color: var(--fg-dark); }
 

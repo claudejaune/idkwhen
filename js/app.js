@@ -180,7 +180,7 @@ window.EW = window.EW || {};
     var bar = el("div"); bar.id = "bar";
     bar.innerHTML =
       '<div class="bar-left"><span class="ws">◈ idkwhen</span></div>' +
-      '<div class="bar-right"><span class="bar-date"></span><span class="bar-clock"></span></div>';
+      '<div class="bar-right"><span class="bar-date"></span></div>';
 
     var panel = el("div"); panel.id = "panel";
     panel.innerHTML =
@@ -213,7 +213,7 @@ window.EW = window.EW || {};
     document.body.appendChild(bar);
     document.body.appendChild(panel);
 
-    dom.barClock = $(".bar-clock", bar); dom.barDate = $(".bar-date", bar);
+    dom.barDate = $(".bar-date", bar);
     dom.panel = panel; dom.scroll = $("#panelScroll");
     dom.here = $("#hero .here .arc"); dom.overlap = $(".overlap-line");
     dom.hereEdit = $(".here-edit");
@@ -227,7 +227,6 @@ window.EW = window.EW || {};
   // ------------------------------------------------------------- hero + bar
   function renderBar() {
     var here = Model.localParts(effectiveMs());
-    dom.barClock.textContent = Model.formatTime(here, state.hour24) + (state.hour24 ? "" : " " + Model.meridiem(here));
     dom.barDate.textContent = Model.formatDate(here);
   }
 
