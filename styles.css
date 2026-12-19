@@ -118,7 +118,7 @@ html, body {
   left: 50%;
   margin-left: calc(var(--panel-w) / -2);
   width: var(--panel-w);
-  max-height: calc(100vh - 60px);
+  max-height: calc(100vh - 110px);
   display: flex;
   flex-direction: column;
   background: linear-gradient(180deg, var(--bg-dark), #041428);
@@ -266,16 +266,15 @@ html, body {
 }
 #addBtn:hover { background: rgba(246, 220, 172, 0.09); color: var(--fg); }
 #footer {
-  margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(63, 143, 138, 0.25);
-  display: flex; align-items: center; justify-content: center; gap: 14px;
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; z-index: 15;
 }
-#footer .gh-mark img { display: block; height: 26px; width: 26px; opacity: 0.85; transition: opacity 0.12s ease; }
+#footer .gh-mark img { display: block; height: 24px; width: 24px; opacity: 0.8; transition: opacity 0.12s ease; }
 #footer .gh-mark:hover img { opacity: 1; }
-#footer .gh-links { display: flex; flex-direction: column; gap: 3px; }
-#footer .gh-links a {
-  color: var(--fg-light); text-decoration: none; font-size: 12px; font-family: var(--mono);
-}
+#footer .gh-links { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; }
+#footer .gh-links a { color: var(--fg-light); text-decoration: none; }
 #footer .gh-links a:hover { color: var(--accent); text-decoration: underline; }
+#footer .gh-links .sep { color: var(--fg-dark); }
 #searchWrap { display: none; }
 #searchWrap.open { display: block; margin-top: 10px; }
 #searchInput {
