@@ -48,6 +48,13 @@ class El {
   set textContent(v) { this._text = v; } get textContent() { return this._text; }
   set innerHTML(v) { this._html = v; this.children = []; } get innerHTML() { return this._html; }
   appendChild(c) { this.children.push(c); if (c) c.parentNode = this; return c; }
+  insertBefore(node, ref) {
+    const i = this.children.indexOf(ref);
+    if (i < 0) this.children.push(node); else this.children.splice(i, 0, node);
+    if (node) node.parentNode = this;
+    return node;
+  }
+  removeChild(c) { const i = this.children.indexOf(c); if (i >= 0) this.children.splice(i, 1); return c; }
   querySelector(sel) {
     let m = qsMemo.get(this); if (!m) { m = {}; qsMemo.set(this, m); }
     if (!m[sel]) { const tag = /canvas/i.test(sel) ? "canvas" : "div"; m[sel] = new El(tag); m[sel].parentNode = this; }

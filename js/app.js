@@ -220,6 +220,7 @@ window.EW = window.EW || {};
     dom.heroGlobe = $(".hero-globe"); dom.heroCanvas = $("canvas", dom.heroGlobe); dom.heroCross = $(".hero-cross");
     dom.rows = $("#rows"); dom.earth = $("#earthRow");
     dom.addBtn = $("#addBtn"); dom.searchWrap = $("#searchWrap"); dom.searchInput = $("#searchInput"); dom.results = $("#results");
+    dom.adder = $("#adder"); dom.addDock = $("#addDock");
     dom.globeStage = $("#globeStage"); dom.globeCanvas = $("#globeCanvas"); dom.globeFooter = $("#globeFooter");
     dom.globeJump = $("#globeJump"); dom.globeJumpInput = $("#globeJumpInput"); dom.globeJumpResults = $("#globeJumpResults");
   }
@@ -612,10 +613,14 @@ window.EW = window.EW || {};
   function startPickHome() { openSearch("home", "Set your city…"); }
   function openSearch(mode, placeholder) {
     state.adding = true; state.pickMode = mode; state.addQuery = ""; state.addIndex = 0;
-    if (dom.scroll) dom.scroll.scrollTop = 0; // the search now lives at the top
+    // Open the search next to its trigger: top for the pencil, bottom for Add.
+    if (mode === "add") dom.addDock.parentNode.insertBefore(dom.adder, dom.addDock);
+    else dom.rows.parentNode.insertBefore(dom.adder, dom.rows);
     dom.addBtn.style.display = "none"; dom.searchWrap.classList.add("open");
     dom.searchInput.placeholder = placeholder;
-    dom.searchInput.value = ""; refreshResults(); dom.searchInput.focus();
+    dom.searchInput.value = ""; refreshResults();
+    if (dom.scroll) dom.scroll.scrollTop = (mode === "add") ? dom.scroll.scrollHeight : 0;
+    dom.searchInput.focus();
   }
   function stopAdding() {
     state.adding = false; state.pickMode = "add";
