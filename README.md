@@ -79,8 +79,10 @@ launches with no network. The service worker only registers on `http(s)`, so the
 - Click the time to flip 12/24; click the offset to flip home/UTC.
 - **Add a city** with fuzzy search (arrow keys + Enter), remove with the ×.
 - The hero line "It's HH:MM here in City" is laid onto a shallow arc and shrinks
-  to fit so long city names are never clipped. Click the ✎ beside it to **rename
-  "here"** (defaults to your system zone's city; the name is remembered).
+  to fit so long city names are never clipped. Click the ✎ beside it to **set
+  your city** — pick any city (same search as adding one) and the whole app
+  re-anchors to it: the hero time, every row's relative offset, and the globe's
+  default focus all key off it. Defaults to your system zone; remembered.
 - Click the hero globe (or press **Space**) for **globe mode**: the list falls
   away and a spinnable orthographic Earth grows in — drag to spin, click a city
   to select it, **j** to jump to a city by name.
