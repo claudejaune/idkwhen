@@ -71,12 +71,16 @@ launches with no network. The service worker only registers on `http(s)`, so the
   strip** showing the real day/night band for that city, with a marker that is a
   gold sun by day and tonight's **moon phase** by night.
 - Hover a row to swap its date for a **greeting** in the city's language.
+- Hover a row's strip to reveal **sunrise/sunset arrows** at each end of the day
+  band; click one to read the exact time. **Shift-click the marker** to name
+  tonight's **moon phase**.
 - **Drag a row** to reorder; **drag a daylight strip** to scrub every clock to
   that time (it springs back after two seconds).
 - Click the time to flip 12/24; click the offset to flip home/UTC.
 - **Add a city** with fuzzy search (arrow keys + Enter), remove with the ×.
 - The hero line "It's HH:MM here in City" is laid onto a shallow arc and shrinks
-  to fit so long city names are never clipped.
+  to fit so long city names are never clipped. Click the ✎ beside it to **rename
+  "here"** (defaults to your system zone's city; the name is remembered).
 - Click the hero globe (or press **Space**) for **globe mode**: the list falls
   away and a spinnable orthographic Earth grows in — drag to spin, click a city
   to select it, **j** to jump to a city by name.

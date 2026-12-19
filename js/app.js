@@ -11,6 +11,7 @@ window.EW = window.EW || {};
   var P = Theme.P;
   var DEG = Math.PI / 180;
   var STORE_KEY = "idkwhen.zones.v1";
+  var HOME_KEY = "idkwhen.home.v1";
 
   // ---------------------------------------------------------------- helpers
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -95,10 +96,14 @@ window.EW = window.EW || {};
   };
   function loadZones() { try { return localStorage.getItem(STORE_KEY) || ""; } catch (e) { return ""; } }
   function saveZones() { try { localStorage.setItem(STORE_KEY, Model.serializeZones(state.zones)); } catch (e) { } }
+  function loadHome() { try { return localStorage.getItem(HOME_KEY) || ""; } catch (e) { return ""; } }
+  function saveHome(v) { try { if (v) localStorage.setItem(HOME_KEY, v); else localStorage.removeItem(HOME_KEY); } catch (e) { } }
 
   var state = {
     settings: LAW,                 // read-only feature flags (the law)
     offsetMode: "home",            // inline toggle: home-relative vs UTC
+    homeName: loadHome(),          // "here" display name ("" = system zone)
+    editingHome: false,            // hero name editor open (pauses hero redraw)
     zones: [],
     nowMs: Date.now(),
     scrubMinutes: 0, scrubHoldTimer: null, scrubbing: false,
@@ -121,6 +126,7 @@ window.EW = window.EW || {};
 
   function effectiveMs() { return state.nowMs + state.scrubMinutes * 60000; }
   function homeCityName() {
+    if (state.homeName) return state.homeName;
     return state.localZone.split("/").pop().replace(/_/g, " ");
   }
   function focusIndex() { return Model.indexOfZoneKey(state.zones, state.focusKey); }
@@ -168,7 +174,9 @@ window.EW = window.EW || {};
     panel.innerHTML =
       '<div id="panelScroll">' +
         '<div id="hero">' +
-          '<div class="here"><div class="arc"></div></div>' +
+          '<div class="here"><div class="arc"></div>' +
+            '<button class="here-edit" title="Rename “here”">✎</button>' +
+            '<input class="here-input" type="text" maxlength="40" autocomplete="off" spellcheck="false"></div>' +
           '<div class="title"><span>World</span>' +
             '<span class="hero-globe" title="Globe mode (Space)"><canvas></canvas><span class="hero-cross">×</span></span>' +
             '<span>Clock</span></div>' +
@@ -197,6 +205,7 @@ window.EW = window.EW || {};
     dom.barClock = $(".bar-clock", bar); dom.barDate = $(".bar-date", bar);
     dom.panel = panel; dom.scroll = $("#panelScroll");
     dom.here = $("#hero .here .arc"); dom.overlap = $(".overlap-line");
+    dom.hereBox = $("#hero .here"); dom.hereEdit = $(".here-edit"); dom.hereInput = $(".here-input");
     dom.heroGlobe = $(".hero-globe"); dom.heroCanvas = $("canvas", dom.heroGlobe); dom.heroCross = $(".hero-cross");
     dom.rows = $("#rows"); dom.earth = $("#earthRow");
     dom.addBtn = $("#addBtn"); dom.searchWrap = $("#searchWrap"); dom.searchInput = $("#searchInput"); dom.results = $("#results");
@@ -219,6 +228,7 @@ window.EW = window.EW || {};
     arcCharW = c.measureText("M").width || 7;
   }
   function renderHero() {
+    if (state.editingHome) return; // don't clobber the open name editor
     // The "It's … here in …" line, bent onto a shallow arc like the original.
     var here = Model.localParts(effectiveMs());
     var t = Model.formatTime(here, state.hour24) + (state.hour24 ? "" : " " + Model.meridiem(here));
@@ -275,6 +285,27 @@ window.EW = window.EW || {};
       dom.overlap.textContent = txt2;
       dom.overlap.className = "overlap-line" + (Model.overlapMinutes(overlapRuns()) === 0 ? " none" : "");
     } else { dom.overlap.style.display = "none"; }
+  }
+
+  // Rename "here": click the pencil, type, Enter/blur to save (empty = system zone).
+  function openHomeEditor() {
+    state.editingHome = true;
+    dom.hereBox.classList.add("editing");
+    var inp = dom.hereInput;
+    inp.value = homeCityName();
+    inp.focus(); inp.select();
+  }
+  function closeHomeEditor(commit) {
+    if (!state.editingHome) return;
+    if (commit) {
+      var v = String(dom.hereInput.value || "").trim();
+      var sys = state.localZone.split("/").pop().replace(/_/g, " ");
+      state.homeName = (v && v !== sys) ? v : ""; // default collapses to system zone
+      saveHome(state.homeName);
+    }
+    state.editingHome = false;
+    dom.hereBox.classList.remove("editing");
+    renderHero();
   }
 
   function skyHexForZone(zone) {
@@ -363,6 +394,10 @@ window.EW = window.EW || {};
 
     wireRowDrag(r);
     wireStripScrub(r);
+    // Shift-click the marker to name tonight's moon (never scrubs).
+    r._marker.addEventListener("pointerdown", function (e) {
+      if (e.shiftKey) { e.stopPropagation(); showChip(r, moonNameText()); }
+    });
     return r;
   }
 
@@ -462,6 +497,11 @@ window.EW = window.EW || {};
     r._chip.classList.add("show");
   }
 
+  function moonNameText() {
+    var n = Globe.moonPhaseName(state.moonPhase);
+    return n ? n : "Moon";
+  }
+
   function drawMarker(canvas, phase, litNow) {
     var ctx = fitCanvas(canvas, 10, 10);
     ctx.clearRect(0, 0, 10, 10);
@@ -555,7 +595,7 @@ window.EW = window.EW || {};
   // ------------------------------------------------------------- scrub strip
   function wireStripScrub(r) {
     r._strip.addEventListener("pointerdown", function (e) {
-      if (e.target.closest(".arrow")) return;
+      if (e.target.closest(".arrow") || e.shiftKey) return;
       var row = r._row; if (!row || !row.ready) return;
       var rect = r._strip.getBoundingClientRect();
       function frac(ev) { return clamp((ev.clientX - rect.left) / rect.width, 0, 1); }
@@ -1053,6 +1093,13 @@ window.EW = window.EW || {};
     // The hero globe is the only way in/out of globe mode now.
     dom.heroGlobe.addEventListener("click", function (e) { setGlobeMode(!state.globeMode, e.shiftKey); });
     dom.addBtn.addEventListener("click", startAdding);
+    dom.hereEdit.addEventListener("click", function (e) { e.stopPropagation(); openHomeEditor(); });
+    dom.hereInput.addEventListener("keydown", function (e) {
+      e.stopPropagation(); // keep global keys (Space/Esc) off while typing
+      if (e.key === "Enter") { e.preventDefault(); closeHomeEditor(true); }
+      else if (e.key === "Escape") { e.preventDefault(); closeHomeEditor(false); }
+    });
+    dom.hereInput.addEventListener("blur", function () { closeHomeEditor(true); });
     dom.searchInput.addEventListener("input", function () { state.addQuery = dom.searchInput.value; refreshResults(); });
     dom.globeJumpInput.addEventListener("input", function () { state.jumpQuery = dom.globeJumpInput.value; paintJumpResults(); });
     dom.scroll.addEventListener("wheel", function () { }, { passive: true });
