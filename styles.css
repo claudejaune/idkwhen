@@ -256,7 +256,8 @@ html, body {
 .chip.show { opacity: 1; }
 
 /* ---- add a city -------------------------------------------------------- */
-#adder { margin-top: 10px; }
+#adder { margin-top: 0; }
+#addDock { margin-top: 10px; }
 #addBtn {
   width: 100%; padding: 9px; border: 1px dashed rgba(63, 143, 138, 0.4);
   background: rgba(246, 220, 172, 0.04); color: var(--fg-light);
@@ -265,7 +266,7 @@ html, body {
 }
 #addBtn:hover { background: rgba(246, 220, 172, 0.09); color: var(--fg); }
 #searchWrap { display: none; }
-#searchWrap.open { display: block; }
+#searchWrap.open { display: block; margin-top: 10px; }
 #searchInput {
   width: 100%; padding: 9px 11px; border-radius: 0;
   border: 1px solid rgba(63, 143, 138, 0.4); background: var(--bg-darker);

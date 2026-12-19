@@ -194,12 +194,12 @@ window.EW = window.EW || {};
           '<div class="overlap-line"></div>' +
         '</div>' +
         '<div id="adder">' +
-          '<button id="addBtn">+  Add a city</button>' +
           '<div id="searchWrap"><input id="searchInput" placeholder="Search cities…" autocomplete="off">' +
             '<div id="results"></div></div>' +
         '</div>' +
         '<div id="rows"></div>' +
         '<div id="earthRow"></div>' +
+        '<div id="addDock"><button id="addBtn">+  Add a city</button></div>' +
         '<div id="globeStage">' +
           '<div id="globeCanvasWrap"><canvas id="globeCanvas"></canvas></div>' +
           '<div id="globeFooter"></div>' +
