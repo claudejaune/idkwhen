@@ -183,6 +183,12 @@ window.EW = window.EW || {};
       '<div class="bar-right"><span class="bar-date"></span></div>';
 
     var panel = el("div"); panel.id = "panel";
+    // The footer's second link flips by context: the web app points at the
+    // extension, the extension points back at the live web app.
+    var isExt = (typeof location !== "undefined" && location.protocol === "chrome-extension:");
+    var srcUrl = isExt ? "https://github.com/claudejaune/idkwhen-ext" : "https://github.com/claudejaune/idkwhen";
+    var otherLabel = isExt ? "Web app" : "Chrome extension";
+    var otherUrl = isExt ? "https://claudejaune.github.io/idkwhen/" : "https://github.com/claudejaune/idkwhen-ext";
     panel.innerHTML =
       '<div id="panelScroll">' +
         '<div id="hero">' +
@@ -201,11 +207,11 @@ window.EW = window.EW || {};
         '<div id="earthRow"></div>' +
         '<div id="addDock"><button id="addBtn">+  Add a city</button></div>' +
         '<div id="footer">' +
-          '<a class="gh-mark" href="https://github.com/claudejaune/idkwhen" target="_blank" rel="noopener" title="Source on GitHub"><img src="icons/github-mark.png" alt="GitHub"></a>' +
+          '<a class="gh-mark" href="' + srcUrl + '" target="_blank" rel="noopener" title="Source on GitHub"><img src="icons/github-mark.png" alt="GitHub"></a>' +
           '<div class="gh-links">' +
-            '<a href="https://github.com/claudejaune/idkwhen" target="_blank" rel="noopener">Source code</a>' +
+            '<a href="' + srcUrl + '" target="_blank" rel="noopener">Source code</a>' +
             '<span class="sep">|</span>' +
-            '<a href="https://github.com/claudejaune/idkwhen-ext" target="_blank" rel="noopener">Chrome extension</a>' +
+            '<a href="' + otherUrl + '" target="_blank" rel="noopener">' + otherLabel + '</a>' +
           '</div>' +
         '</div>' +
         '<div id="globeStage">' +
