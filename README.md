@@ -2,7 +2,17 @@
 
 A browser-based port of Omarchy's [Elsewhen world clock](https://github.com/omacom/elsewhen/).
 
-This is purely a world clock and omits the temperature, weather and currency features of the original.
+I use it mostly to schedule my social media posts based on my global audience's time zones. Others use it for coordinating with their friends and family living in different timezones.
+
+Here's a video for the [Chrome extension](https://github.com/claudejaune/idkwhen-ext) (same feature set): 
+
+https://github.com/user-attachments/assets/444812c4-d92a-4eae-bac2-98000926147f
+
+Also a screenshot, just in case:
+
+<img width="2424" height="2184" alt="image" src="https://github.com/user-attachments/assets/d4b02d54-c354-409d-94a6-31607ecc589c" />
+
+> This is purely a world clock and omits the temperature, weather and currency features of the original.
 
 ## Run it
 
@@ -13,6 +23,11 @@ To run the web app locally, run `git clone https://github.com/claudejaune/idkwhe
 There's also a [Chrome extension](https://github.com/claudejaune/idkwhen-ext) (works with other Chromium-based browsers like Brave, Edge, etc)
 
 ## Features
+
+First, here's a gif. Everyone loves gifs:
+
+<img width="585" height="1092" alt="idkwhen-demo" src="https://github.com/user-attachments/assets/e76a4eca-328c-427a-87ad-9b9dd0b7e461" />
+
 - **World clock**: See local times, dates and time differences at a glance.
 - **Time travel**: Drag any daylight strip to preview a different time across all cities. Clocks automatically return to live time.
 - **Home city**: Set your city and compare every other time zone against it.
