@@ -123,15 +123,19 @@ node tests/dom_smoke.js   # runs init/tick/add/globe against a DOM stub
 ## Credits & license
 
 **idkwhen** is a browser port of **Elsewhen**, a Quickshell/QML world-clock
-overlay for the Omarchy shell, by **Jason Fried** ([@omacom](https://github.com/omacom)):
-<https://github.com/omacom/elsewhen>. The logic modules under `src/` (and the
-`js/` files generated from them) are derived from that project and stay under its
-MIT license, reproduced below.
+overlay for the Omarchy shell, by **Jason Fried** ([@omacom](https://github.com/omacom)).
+It is based on <https://github.com/omacom/elsewhen/> and uses code from it: the
+logic modules under `src/` (and the `js/` files generated from them) are derived
+from that project and stay under its MIT license.
 
-This port is released under the MIT License (`LICENSE`), Copyright (c) 2026
-claudejaune.
+- Upstream project: <https://github.com/omacom/elsewhen/>
+- Upstream license: <https://github.com/omacom/elsewhen/blob/main/LICENSE>
+- A copy of that license is kept in this repo as [`LICENSE-elsewhen`](LICENSE-elsewhen).
 
-The original Elsewhen license:
+This port is released under the MIT License ([`LICENSE`](LICENSE)), Copyright (c)
+2026 claudejaune.
+
+The original Elsewhen license (also in [`LICENSE-elsewhen`](LICENSE-elsewhen)):
 
 ```
 MIT License
