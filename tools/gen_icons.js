@@ -1,6 +1,6 @@
 // Generates the PWA icons with no external dependencies: a tiny PNG encoder
 // (zlib is built into Node) that rasterises the brand mark — an amber diamond
-// ring with a cyan core on the Retro '82 navy — at the sizes the manifest wants.
+// ring with a cyan core on the navy — at the sizes the manifest wants.
 // Run with `node tools/gen_icons.js`. Output under icons/ is committed.
 const fs = require("fs");
 const path = require("path");

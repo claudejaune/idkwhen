@@ -1,4 +1,4 @@
-// idkwhen — Retro '82 web world clock. The whole UI: state, the ticking list of
+// idkwhen — web world clock. The whole UI: state, the ticking list of
 // city rows, daylight strips, greetings, drag-to-reorder, time scrubbing, the
 // inline city search, the hero arc and mini-globe, and globe mode. Plain
 // classic script; depends on the EW.* modules loaded before it.
@@ -200,6 +200,14 @@ window.EW = window.EW || {};
         '<div id="rows"></div>' +
         '<div id="earthRow"></div>' +
         '<div id="addDock"><button id="addBtn">+  Add a city</button></div>' +
+        '<div id="footer">' +
+          '<a class="gh-mark" href="https://github.com/claudejaune/idkwhen" target="_blank" rel="noopener" title="Source on GitHub"><img src="icons/github-mark.png" alt="GitHub"></a>' +
+          '<div class="gh-links">' +
+            '<a href="https://github.com/claudejaune/idkwhen" target="_blank" rel="noopener">Source code</a>' +
+            '<span class="sep">|</span>' +
+            '<a href="https://github.com/claudejaune/idkwhen-ext" target="_blank" rel="noopener">Chrome extension</a>' +
+          '</div>' +
+        '</div>' +
         '<div id="globeStage">' +
           '<div id="globeCanvasWrap"><canvas id="globeCanvas"></canvas></div>' +
           '<div id="globeFooter"></div>' +
@@ -212,17 +220,6 @@ window.EW = window.EW || {};
     document.body.appendChild(scan);
     document.body.appendChild(bar);
     document.body.appendChild(panel);
-
-    // Footer lives outside the card, in the dark space below it.
-    var footer = el("div"); footer.id = "footer";
-    footer.innerHTML =
-      '<a class="gh-mark" href="https://github.com/claudejaune/idkwhen" target="_blank" rel="noopener" title="Source on GitHub"><img src="icons/github-mark.png" alt="GitHub"></a>' +
-      '<div class="gh-links">' +
-        '<a href="https://github.com/claudejaune/idkwhen" target="_blank" rel="noopener">Source code</a>' +
-        '<span class="sep">|</span>' +
-        '<a href="https://github.com/claudejaune/idkwhen-ext" target="_blank" rel="noopener">Chrome extension</a>' +
-      '</div>';
-    document.body.appendChild(footer);
 
     dom.barDate = $(".bar-date", bar);
     dom.panel = panel; dom.scroll = $("#panelScroll");

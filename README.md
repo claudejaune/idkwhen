@@ -1,7 +1,7 @@
-# idkwhen — Retro '82 web world clock
+# idkwhen — web world clock
 
 A self-contained browser world clock, ported from the **Elsewhen** Quickshell/QML
-overlay (an Omarchy shell widget) and restyled in the **Retro '82** palette. No
+overlay (an Omarchy shell widget) and restyled in a custom retro palette. No
 build step, no bundler, no external dependencies, no web fonts, no network at
 runtime: open `index.html` straight from disk and it works.
 
@@ -11,7 +11,7 @@ between visits is your list of cities (in `localStorage`).
 ```
 idkwhen/
   index.html        the page; loads the scripts below in order
-  styles.css        the whole look (Retro '82 palette, synthwave backdrop)
+  styles.css        the whole look (custom palette, synthwave backdrop)
   manifest.json       PWA manifest (name, theme colour, icons, standalone)
   sw.js             service worker: precaches the shell for offline use
   icons/            [generated] PWA icons (192, 512, maskable)

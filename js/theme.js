@@ -1,4 +1,4 @@
-// Retro '82 palette (from omarchy themes/retro-82/colors.toml) plus the small
+// Palette (from omarchy themes/retro-82/colors.toml) plus the small
 // colour helpers the canvases need. The CSS mirror lives in styles.css as
 // custom properties; this is the JS side so the globe and moon can be painted
 // with the same values.

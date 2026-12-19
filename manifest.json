@@ -1,7 +1,7 @@
 {
-  "name": "idkwhen — Retro '82 world clock",
+  "name": "idkwhen — world clock",
   "short_name": "idkwhen",
-  "description": "A self-contained Retro '82 world clock: city rows with daylight strips, greetings, and a spinnable globe.",
+  "description": "A self-contained world clock: city rows with daylight strips, greetings, and a spinnable globe.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
