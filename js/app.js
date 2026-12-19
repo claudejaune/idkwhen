@@ -207,7 +207,6 @@ window.EW = window.EW || {};
         '<div id="earthRow"></div>' +
         '<div id="addDock"><button id="addBtn">+  Add a city</button></div>' +
         '<div id="footer">' +
-          '<a class="gh-mark" href="' + srcUrl + '" target="_blank" rel="noopener" title="Source on GitHub"><img src="icons/github-mark.png" alt="GitHub"></a>' +
           '<div class="gh-links">' +
             '<a href="' + srcUrl + '" target="_blank" rel="noopener">Source code</a>' +
             '<span class="sep">|</span>' +

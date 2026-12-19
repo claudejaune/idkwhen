@@ -1,7 +1,7 @@
 // idkwhen service worker — precaches the whole app shell so an installed PWA
 // runs fully offline. Cache-first with a network fallback; only same-origin GETs
 // are touched. Bump CACHE_VERSION when any shell file changes.
-const CACHE_VERSION = "idkwhen-v13";
+const CACHE_VERSION = "idkwhen-v14";
 const SHELL = [
   "./",
   "./index.html",
@@ -20,7 +20,6 @@ const SHELL = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
-  "./icons/github-mark.png",
 ];
 
 self.addEventListener("install", (e) => {
