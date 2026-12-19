@@ -193,13 +193,13 @@ window.EW = window.EW || {};
             '<span>Clock</span></div>' +
           '<div class="overlap-line"></div>' +
         '</div>' +
-        '<div id="rows"></div>' +
-        '<div id="earthRow"></div>' +
         '<div id="adder">' +
           '<button id="addBtn">+  Add a city</button>' +
           '<div id="searchWrap"><input id="searchInput" placeholder="Search cities…" autocomplete="off">' +
             '<div id="results"></div></div>' +
         '</div>' +
+        '<div id="rows"></div>' +
+        '<div id="earthRow"></div>' +
         '<div id="globeStage">' +
           '<div id="globeCanvasWrap"><canvas id="globeCanvas"></canvas></div>' +
           '<div id="globeFooter"></div>' +
@@ -612,6 +612,7 @@ window.EW = window.EW || {};
   function startPickHome() { openSearch("home", "Set your city…"); }
   function openSearch(mode, placeholder) {
     state.adding = true; state.pickMode = mode; state.addQuery = ""; state.addIndex = 0;
+    if (dom.scroll) dom.scroll.scrollTop = 0; // the search now lives at the top
     dom.addBtn.style.display = "none"; dom.searchWrap.classList.add("open");
     dom.searchInput.placeholder = placeholder;
     dom.searchInput.value = ""; refreshResults(); dom.searchInput.focus();
